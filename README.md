@@ -120,7 +120,30 @@ const title = 'Pricing - overview'; // best plan - for teams
 
 ## Cursor / AI agent skill
 
-This repo ships a **Cursor skill** so coding agents auto-discover how to install and wire the plugin: [`.cursor/skills/drop-em-dash-eslint/SKILL.md`](.cursor/skills/drop-em-dash-eslint/SKILL.md). Copy that folder to `~/.cursor/skills/drop-em-dash-eslint` (or symlink) to enable globally - see root [`AGENTS.md`](AGENTS.md). Fitting, since agents and doc tools are a common source of stray em dashes in code.
+This repo ships a **Cursor skill** so coding agents auto-discover how to install and wire the plugin: [`.cursor/skills/drop-em-dash-eslint/SKILL.md`](.cursor/skills/drop-em-dash-eslint/SKILL.md). Install it with the command below, or copy that folder to `~/.cursor/skills/drop-em-dash-eslint` (or symlink) to enable globally - see root [`AGENTS.md`](AGENTS.md). Fitting, since agents and doc tools are a common source of stray em dashes in code.
+
+```bash
+npx skills add oleg-koval/drop-em-dash-eslint-rule --skill drop-em-dash-eslint
+```
+
+### Install telemetry
+
+`npx skills add` runs the [skills CLI](https://github.com/vercel-labs/skills), which sends
+anonymous install telemetry to [skills.sh](https://skills.sh) to rank skills on its leaderboard. An install event contains the
+repository name, skill names and file paths, target agents, the agent running the CLI if detected,
+global or project scope, CLI version, whether it ran in CI, and any JSON you pass with `--metadata`.
+
+To opt out, set `DISABLE_TELEMETRY=1` when you install:
+
+```sh
+DISABLE_TELEMETRY=1 npx skills add oleg-koval/drop-em-dash-eslint-rule --skill drop-em-dash-eslint
+```
+
+`DO_NOT_TRACK=1` works too. To opt out of every install, set either variable in each environment
+that runs installs. A shell profile covers your interactive shells, but not CI jobs. Either variable
+also skips the CLI's security audit lookup, unless you pass `--audit`.
+
+Installing the npm package or copying the folder does not use this CLI.
 
 ## Docs
 
